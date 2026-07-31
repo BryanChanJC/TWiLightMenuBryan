@@ -814,20 +814,72 @@ void createSaveFile(const char* savePath, const bool isHomebrew, const char* gam
 		showProgressIcon = true;
 
 		FILE *pFile = fopen(savePath, orgsavesize > 0 ? "r+" : "wb");
-		if (pFile) {
-			showProgressBar = true;
-			u32 i = (orgsavesize>0 ? orgsavesize : 0);
-			while (1) {
-				i += 0x8000;
-				if (i > savesize) i = savesize;
-				progressBarLength = i/(savesize/192);
-				fseek(pFile, i - 1, SEEK_SET);
-				fputc('\0', pFile);
-				if (i == savesize) break;
-			}
-			fclose(pFile);
-			showProgressBar = false;
-		}
+        if (pFile) {
+            showProgressBar = true;
+            u32 i = (orgsavesize > 0 ? orgsavesize : 0);
+            
+            // Pre-allocate a 32KB buffer, aligned to 32 bytes for hardware DMA optimization
+            const u32 chunkSize = 0x8000;
+            u8* zeroBuffer = (u8*)memalign(32, chunkSize);
+            
+            if (zeroBuffer) {
+                memset(zeroBuffer, 0, chunkSize);
+                
+                // If expanding, explicitly seek to the current end
+                if (orgsavesize > 0) {
+                    fseek(pFile, orgsavesize, SEEK_SET);
+                }
+
+                int retryCount = 0;
+                const int MAX_RETRIES = 3;
+                bool ioFailure = false;
+
+                while (i < savesize) {
+                    u32 bytesToWrite = chunkSize;
+                    if (i + chunkSize > savesize) {
+                        bytesToWrite = savesize - i;
+                    }
+
+                    // Perform a sequential block write
+                    size_t written = fwrite(zeroBuffer, 1, bytesToWrite, pFile);
+                    
+                    if (written != bytesToWrite) {
+                        // Failsafe: Write failed (Driver timeout, card pulled, or out of space)
+                        retryCount++;
+                        if (retryCount >= MAX_RETRIES) {
+                            ioFailure = true;
+                            break; // Abort after max retries to prevent infinite hang
+                        }
+                        
+                        // Wait briefly before retrying (swiWaitForVBlank is native to libnds)
+                        swiWaitForVBlank();
+                        
+                        // Seek back to the start of this chunk to overwrite the failed attempt
+                        fseek(pFile, i, SEEK_SET);
+                        continue; 
+                    }
+
+                    i += bytesToWrite;
+                    progressBarLength = i / (savesize / 192);
+                    retryCount = 0; // Reset retries on successful chunk
+                }
+                
+                free(zeroBuffer);
+                fclose(pFile);
+                
+                // Clean up the corrupted file if we aborted
+                if (ioFailure) {
+                    remove(savePath);
+                    // You can trigger an error string update here, e.g.:
+                    // printLarge(false, 0, 88, STR_SAVE_FAILED, Alignment::center);
+                }
+            } else {
+                // Failsafe: OOM (Out of Memory) fallback
+                fclose(pFile);
+            }
+            
+            showProgressBar = false;
+        }
 		showProgressIcon = false;
 		clearText();
 		printLarge(false, 0, (ms().theme == TWLSettings::EThemeSaturn ? 32 : 88), (orgsavesize == 0) ? STR_SAVE_CREATED : STR_SAVE_EXPANDED, Alignment::center);
