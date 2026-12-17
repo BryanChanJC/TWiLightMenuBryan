@@ -94,6 +94,15 @@ TWiLight Menu++ is composed of multiple "sub-projects" which all work together t
 
 You can help translate TWiLight Menu++ on the [Crowdin project](https://crowdin.com/project/TwilightMenu). If you'd like to request a new language be added then please ask on the [Discord server](https://ds-homebrew.com/discord).
 
+# AI Disclosure
+
+As of October 26th, 2026, some contributors have implemented new improvements and bug fixes with AI assistance.     
+Code has been reviewed and tested by the contributors before merging the PRs into this project.
+
+A majority of **TW**i**L**ight Menu++ will remain human-made, as we have [AI usage guidelines](https://github.com/DS-Homebrew/TWiLightMenu/blob/master/AI-GUIDELINES.md) in place to make sure of this.
+
+The last known AI-free version is [v27.25.1](https://github.com/DS-Homebrew/TWiLightMenu/releases/tag/v27.25.1)
+
 # Credits
 ## Main Developers
 - [Rocket Robz](https://github.com/RocketRobz): Lead Developer
@@ -110,6 +119,7 @@ You can help translate TWiLight Menu++ on the [Crowdin project](https://crowdin.
 - [Alekmaul](https://github.com/alekmaul) & [wavemotion](https://github.com/wavemotion-dave): [StellaDS](https://github.com/wavemotion-dave/StellaDS), [A5200DS](https://github.com/wavemotion-dave/A5200DS), [A7800DS](https://github.com/wavemotion-dave/A7800DS), [A8DS](https://github.com/wavemotion-dave/A8DS) (used for launching Atari 2600/5200/7800/XEGS ROMs), and [ColecoDS](https://github.com/wavemotion-dave/ColecoDS) (used for launching ColecoVision, MSX, Sord M5, and Sega SG-1000/SC-3000 ROMs)
 - archiede: [SNEmulDS](https://www.gamebrew.org/wiki/SNEmulDS) (used for launching SNES ROMs)
      - [Coto](https://github.com/cotodevel/): [SNEmulDS Revival](https://github.com/cotodevel/snemulds)
+     - [Sanrax](https://github.com/Sanrax/): [SNEmulDS-Shim](https://github.com/Sanrax/snemulds-shim) used for booting the revival build
 - [chishm](https://github.com/chishm): [tuna-viDS](https://github.com/chishm/tuna-vids) (used for playing Xvid videos)
 - [Stewmath](https://github.com/Stewmath): [GameYob](https://github.com/Stewmath/GameYob) (used for launching Gameboy ROMs)
 - [FluBBaOfWard](https://github.com/FluBBaOfWard): [S8DS](https://github.com/FluBBaOfWard/S8DS) (used for launching Sega Master System, Game Gear, SG-1000/SG-3000, and ColecoVision ROMs), [NitroGrafx](https://github.com/FluBBaOfWard/NitroGrafx) (used for launching PC Engine/TurboGrafx-16 ROMs), [NitroSwan](https://github.com/FluBBaOfWard/NitroSwan) (used for launching WonderSwan ROMs), and [NGPDS](https://github.com/FluBBaOfWard/NGPDS) (used for launching Neo Geo Pocket ROMs)
@@ -129,12 +139,20 @@ You can help translate TWiLight Menu++ on the [Crowdin project](https://crowdin.
 - [fail0verflow](https://github.com/fail0verflow/), Fluto, and Arkhandar: Homebrew Channel/Launcher graphics
 - [FlameKat53](https://github.com/FlameKat53): Manual icon for DSi UI's `SELECT` menu
 - [Mr. Start](https://github.com/Arthur-Start): Super Nintendo DS splash screen
-- [PW5190](https://github.com/PW5190): Kirby-themed and Pokémon Day TWLMenu++ splash screens
-- [spinal_cord](https://gbatemp.net/members/spinal_cord.90607/): [DSi4DS](https://gbatemp.net/threads/dsi4ds.173617/) and [DSision2](https://gbatemp.net/threads/dsision2.92740/) graphics
+- [PW5190](https://github.com/PW5190): These TWLMenu++ splash screens:
+     - Kirby
+     - Pokémon Day
+	 - Zelda
+- [spinal_cord](https://gbatemp.net/members/spinal_cord.90607/): DSi Menu and other graphics (such as folder icon) extracted from [DSi4DS](https://gbatemp.net/threads/dsi4ds.173617/) and [DSision2](https://gbatemp.net/threads/dsision2.92740/)
 - [StarvingArtist](https://www.deviantart.com/starvingartist/): Game Console icons
+- Nintendo: DSi text font and graphical/audio assets from the Nintendo DSi Menu and 3DS HOME Menu
+- SEGA: Graphical/audio assets from the SEGA Saturn BIOS menu
+- Sonic Team: The bubble (from Sonic 1) used in the HBL UI
+- Nintendo, HAL Laboratory, Game Freak, The Pokémon Company, syn Sophia, SEGA, and Sonic Team: Graphical/audio assets used in special/easter egg TWLMenu++ splash screens 
 ## Music
 - [BlastoiseVeteran](https://soundcloud.com/blastyveteran): Remastered version of Nintendo DSi Shop music
 - IkaMusumeYiyaRoxie: General N64 MIDI Soundfont, used for the title splash fanfare on old versions
+- syn Sophia: Soundfont (from Style Savvy) used for the default short/long title splash fanfares
 - [TeciorFILM](https://www.youtube.com/channel/UCEyPYQavt2g_tdmkd-pQgYw): The video ([10 Minutes of Nintendo DSi Menu Music (Authentic)](https://www.youtube.com/watch?v=LLc3-z8VZwc)) used for the better DSi Menu music add-on
 ## Sound
 - [dbry](https://github.com/dbry): Xtreme Quality IMA-ADPCM decoder code from [adpcm-xq](https://github.com/dbry/adpcm-xq).
@@ -143,17 +161,20 @@ You can help translate TWiLight Menu++ on the [Crowdin project](https://crowdin.
 - [ahezard](https://github.com/ahezard): NDMA code from nds-bootstrap
 - Another World & Yellow Wood Goblin: The original akMenu/Wood UI
     - [Rocket Robz](https://github.com/RocketRobz): Re-developed the Wood UI with pieces of the original code ported over
+- [ApacheThunder](https://github.com/ApacheThunder): Support for mounting flashcards (which aren't Acekard 2(i) and/or R4(i) Ultra) without the need to launch them first (ported from [GodMode9**i**](https://github.com/DS-Homebrew/GodMode9i))
+    - [tasken](https://github.com/tasken): Allowing booting homebrew from flashcards without the need to launch them first if running from DSi/3DS SD
 - [Arisotura](https://github.com/Arisotura): ROM list from melonDS, and BIOS dumper code from [dsibiosdumper](https://github.com/Arisotura/dsibiosdumper)
 - [Dartz150](https://github.com/Dartz150): Provided fix for *Iridion II* & *Top Gun: Combat Zones* GBA games
 - [devkitPro](https://github.com/devkitPro): Code used in nds-hb-menu, and the use of the bootloader, devkitARM, libnds, and libfat
 - [edo9300](https://github.com/edo9300): DS Phat check code
-- [Gericom](https://github.com/Gericom): Frame rate adjustment code from [FastVideoDSPlayer](https://github.com/Gericom/FastVideoDSPlayer) used in TWLMenu++ splash screen
 - [Gericom](https://github.com/Gericom), TrolleyDave, and FAST6191: GBA SRAM-patching code, used in gbapatcher ([SRAM patching thread at GBAtemp](https://gbatemp.net/threads/reverse-engineering-gba-patching.60168/))
 - [Gericom](https://github.com/Gericom) & [profi200](https://github.com/profi200): GBA color correction code, used in [GBARunner3](https://github.com/Gericom/GBARunner3)
 - Nikokaro: Found no-tilt patches for *WarioWare: Twisted!*, and *Yoshi Topsy-Turvy*. ([GBAtemp thread](https://gbatemp.net/threads/gba-no-tilt-patches-for-ds-users.584128/))
 - [Lorenzooone](https://github.com/Lorenzooone): Improvements to Slot-1 launcher, and added support for booting DSi-Enhanced/Exclusive game cards in DSi mode
 - [profi200](https://github.com/profi200): Improved SD code from fastboot3DS
+- [PW5190](https://github.com/PW5190): ESRB info contributions
 - RadDude McCoolguy, fintogive, KazoWAR, Vague Rant, [gamemasterplc](https://github.com/gamemasterplc), [Rocket Robz](https://github.com/RocketRobz), [ChampionLeake](https://github.com/ChampionLeake), [DeadSkullzJr](https://github.com/DeadSkullzJr), [spellboundtriangle](https://github.com/spellboundtriangle), [LedyBacer](https://github.com/LedyBacer): Widescreen cheats
+- [Sanrax](https://github.com/Sanrax/): A feature to remember which folder was opened so that it's selected when exiting a folder
 - [SNBeast](https://github.com/SNBeast): Unlaunch patches
 - Taiju Yamada: Code used to bypass R4i-SDHC boot file protection
 ## Translators
